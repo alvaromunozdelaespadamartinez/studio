@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A person using a smart water bottle.",
+      "imageUrl": "https://images.unsplash.com/photo-1758691462848-31a39258dbd8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzbWFydCUyMGJvdHRsZXxlbnwwfHx8fDE3NjQ0MTYwMTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smart bottle"
+    },
+    {
+      "id": "2",
+      "description": "Eco-friendly kitchen products on a wooden counter.",
+      "imageUrl": "https://images.unsplash.com/photo-1679580447808-b5b6911aacea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlY28lMjBmcmllbmRseXxlbnwwfHx8fDE3NjQ0NTE2Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "eco friendly"
+    },
+    {
+      "id": "3",
+      "description": "A collection of pet grooming tools.",
+      "imageUrl": "https://images.unsplash.com/photo-1727681200732-0086492c217d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXQlMjBncm9vbWluZ3xlbnwwfHx8fDE3NjQ0NTE2Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pet grooming"
+    },
+    {
+      "id": "4",
+      "description": "Baby safety products arranged neatly.",
+      "imageUrl": "https://images.unsplash.com/photo-1511733897353-5b04f82435a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxiYWJ5JTIwcHJvZHVjdHN8ZW58MHx8fHwxNzY0NDUxNjc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "baby products"
+    },
+    {
+      "id": "5",
+      "description": "Home office organization gadgets on a desk.",
+      "imageUrl": "https://images.unsplash.com/photo-1601070124916-5ad3dd628d28?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxvZmZpY2UlMjBnYWRnZXRzfGVufDB8fHx8MTc2NDQ1MTY3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office gadgets"
+    },
+    {
+      "id": "6",
+      "description": "A set of portable fitness equipment.",
+      "imageUrl": "https://images.unsplash.com/photo-1674834727206-4bc272bfd8da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmaXRuZXNzJTIwZXF1aXBtZW50fGVufDB8fHx8MTc2NDQ1MTY3N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fitness equipment"
+    },
+    {
+      "id": "7",
+      "description": "Gardening tools for urban and indoor gardening.",
+      "imageUrl": "https://images.unsplash.com/photo-1649959738550-81aa768f8c88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2FyZGVuaW5nJTIwdG9vbHN8ZW58MHx8fHwxNzY0NDUxNjc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gardening tools"
+    },
+    {
+      "id": "8",
+      "description": "A setup for smart home security devices.",
+      "imageUrl": "https://images.unsplash.com/photo-1558089687-f282ffcbc126?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzbWFydCUyMGhvbWV8ZW58MHx8fHwxNzY0NDUxNjc3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smart home"
+    }
+  ]
 }
