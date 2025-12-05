@@ -6,6 +6,8 @@ import { NicheSelectionStage } from './niche-selection-stage';
 import { ComplianceStage } from './compliance-stage';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Package, DollarSign, Rocket, Construction } from 'lucide-react';
+import { WorkflowStepper } from './workflow-stepper';
+import { Separator } from '../ui/separator';
 
 interface WorkflowViewProps {
   workflow: FbiaWorkflow;
@@ -57,8 +59,10 @@ export function WorkflowView({ workflow, onBack }: WorkflowViewProps) {
   };
 
   return (
-    <div className="animate-fade-in">
+    <div className="animate-fade-in space-y-8">
       <WorkflowHeader workflow={workflow} onBack={onBack} />
+      <WorkflowStepper currentStage={workflow.stage} />
+      <Separator />
       {renderStageContent()}
     </div>
   );
