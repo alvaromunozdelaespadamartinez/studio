@@ -1,0 +1,12 @@
+
+{
+    "header": {
+        "dashboard": "Dashboard",
+        "community": "Gemeinschaft",
+        "settings": "Einstellungen"
+    },
+    "settings": {
+        "title": "Einstellungen",
+        "description": "Verwalten Sie Ihre Konto- und Integrationseinstellungen."
+    }
+}

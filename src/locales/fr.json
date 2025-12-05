@@ -1,0 +1,12 @@
+
+{
+    "header": {
+        "dashboard": "Tableau de bord",
+        "community": "Communauté",
+        "settings": "Paramètres"
+    },
+    "settings": {
+        "title": "Paramètres",
+        "description": "Gérez les paramètres de votre compte et de l'intégration."
+    }
+}

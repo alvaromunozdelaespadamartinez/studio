@@ -34,6 +34,8 @@ export function LanguageSelection() {
             <SelectContent>
               <SelectItem value="en">English (English)</SelectItem>
               <SelectItem value="es">Español (Spanish)</SelectItem>
+              <SelectItem value="fr">Français (French)</SelectItem>
+              <SelectItem value="de">Deutsch (German)</SelectItem>
             </SelectContent>
           </Select>
         </div>

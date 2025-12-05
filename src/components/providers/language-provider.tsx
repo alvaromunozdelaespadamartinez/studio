@@ -3,12 +3,16 @@
 import React, { createContext, useState, useEffect, useCallback } from 'react';
 import en from '@/locales/en.json';
 import es from '@/locales/es.json';
+import fr from '@/locales/fr.json';
+import de from '@/locales/de.json';
 
-type Language = 'en' | 'es';
+type Language = 'en' | 'es' | 'fr' | 'de';
 
 const translations: Record<Language, any> = {
   en,
   es,
+  fr,
+  de,
 };
 
 // Helper to get nested value from object by string path
@@ -33,7 +37,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const storedLanguage = localStorage.getItem('language') as Language;
-    if (storedLanguage && (storedLanguage === 'en' || storedLanguage === 'es')) {
+    if (storedLanguage && ['en', 'es', 'fr', 'de'].includes(storedLanguage)) {
       setLanguageState(storedLanguage);
     }
   }, []);
