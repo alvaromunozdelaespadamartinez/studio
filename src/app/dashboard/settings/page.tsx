@@ -1,3 +1,4 @@
+'use client';
 
 import { Settings } from 'lucide-react';
 import { AmazonConnection } from './_components/amazon-connection';
