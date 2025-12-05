@@ -13,7 +13,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 // Mock data for demonstration
-const mockFeedItems = [
+const initialFeedItems = [
   {
     id: '1',
     author: 'Alex R.',
@@ -59,6 +59,10 @@ export default function CommunityPage() {
   const [aiQuery, setAiQuery] = useState('');
   const [isAskingAI, setIsAskingAI] = useState(false);
   const [aiResponse, setAiResponse] = useState('');
+  const [feedItems, setFeedItems] = useState(initialFeedItems);
+
+  // State to track liked posts
+  const [likedPosts, setLikedPosts] = useState<Record<string, boolean>>({});
   
   const handleAskAI = async () => {
     if (!user) {
@@ -79,6 +83,24 @@ export default function CommunityPage() {
       setAiResponse(result.reply || 'No reply received.');
        toast({ title: "AI Advisor has responded!"});
     }
+  };
+
+  const handleLike = (postId: string) => {
+    const isLiked = likedPosts[postId];
+    
+    // Update local state for immediate UI feedback
+    setLikedPosts(prev => ({ ...prev, [postId]: !isLiked }));
+
+    setFeedItems(prevItems => prevItems.map(item => {
+        if (item.id === postId) {
+            return { ...item, likes: isLiked ? item.likes - 1 : item.likes + 1 };
+        }
+        return item;
+    }));
+
+    // Here you would typically call a server action
+    // e.g., likePost(postId, user.uid);
+    // For now, it's just a local state change.
   };
 
 
@@ -112,7 +134,7 @@ export default function CommunityPage() {
             </Card>
 
             <h2 className="text-2xl font-headline font-semibold pt-4">Recent Activity</h2>
-             {mockFeedItems.map(item => (
+             {feedItems.map(item => (
                 <Card key={item.id} className="shadow-sm rounded-xl">
                     <CardContent className="p-6">
                         <div className="flex items-start gap-4">
@@ -130,8 +152,12 @@ export default function CommunityPage() {
                         <div className="flex items-center justify-between mt-4 text-muted-foreground">
                             <span className="text-sm font-medium bg-secondary px-2 py-1 rounded-md">{item.tag}</span>
                             <div className="flex items-center gap-6">
-                                <button className="flex items-center gap-2 hover:text-pink-500 transition-colors">
-                                    <Heart className="h-4 w-4" /> {item.likes}
+                                <button 
+                                  className="flex items-center gap-2 hover:text-pink-500 transition-colors"
+                                  onClick={() => handleLike(item.id)}
+                                >
+                                    <Heart className={`h-4 w-4 transition-all ${likedPosts[item.id] ? 'fill-pink-500 text-pink-500' : ''}`} /> 
+                                    {item.likes}
                                 </button>
                                 <button className="flex items-center gap-2 hover:text-primary transition-colors">
                                     <MessageSquare className="h-4 w-4" /> {item.comments}
@@ -198,4 +224,3 @@ export default function CommunityPage() {
     </div>
   );
 }
-
