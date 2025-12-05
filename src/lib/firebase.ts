@@ -3,9 +3,9 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 // =================================================================================
-// TODO: PASTE YOUR FIREBASE CONFIGURATION HERE
-// 1. Go to your Firebase project settings (gear icon).
-// 2. In the "Your apps" card, select this web app.
+// PASTE YOUR FIREBASE CONFIGURATION OBJECT HERE
+// 1. Go to your Firebase project settings (gear icon in the console).
+// 2. In the "Your apps" card, select your web app.
 // 3. Click on "SDK setup and configuration".
 // 4. Copy the entire 'firebaseConfig' object and paste it below, replacing the placeholder.
 // =================================================================================
@@ -17,6 +17,8 @@ const firebaseConfig = {
   messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID_HERE",
   appId: "PASTE_YOUR_APP_ID_HERE",
 };
+
+// --- DO NOT EDIT BELOW THIS LINE ---
 
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
