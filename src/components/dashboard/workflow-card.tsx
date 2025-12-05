@@ -90,13 +90,15 @@ export function WorkflowCard({ workflow, onSelect }: WorkflowCardProps) {
     return <Badge variant="outline" className="bg-background">Idle</Badge>;
   };
 
-  const isDisabled = workflow.status === 'running' || workflow.status === 'error';
+  const isDisabled = workflow.status === 'running';
+  const hasError = workflow.status === 'error';
   
   return (
     <Card 
       className={cn(
         "flex flex-col justify-between transition-all duration-300 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 dark:hover:shadow-primary/10",
-        isDisabled ? "cursor-not-allowed bg-card/50" : "cursor-pointer"
+        isDisabled ? "cursor-not-allowed bg-card/50" : "cursor-pointer",
+        hasError ? "border-destructive/50 hover:border-destructive" : ""
       )}
       onClick={() => !isDisabled && onSelect()}
     >
@@ -150,7 +152,9 @@ export function WorkflowCard({ workflow, onSelect }: WorkflowCardProps) {
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-        <Button onClick={(e) => { e.stopPropagation(); onSelect(); }} disabled={isDisabled}>View</Button>
+        <Button onClick={(e) => { e.stopPropagation(); onSelect(); }} disabled={isDisabled}>
+            {hasError ? 'View Error' : 'View'}
+        </Button>
       </CardFooter>
     </Card>
   );
