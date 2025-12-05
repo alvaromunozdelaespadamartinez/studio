@@ -6,6 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertTriangle, CheckCircle, ExternalLink, Loader2 } from 'lucide-react';
+import { generateAmazonAuthUrl } from '@/app/actions';
+import { useAuth } from '@/hooks/use-auth';
+import { useToast } from '@/hooks/use-toast';
 
 // This is a mock hook. In a real implementation, this would fetch the user's connection status from Firestore.
 const useAmazonConnectionStatus = () => {
@@ -24,20 +27,25 @@ function AmazonIcon(props: React.SVGProps<SVGSVGElement>) {
 export function AmazonConnection() {
   const { status, setStatus } = useAmazonConnectionStatus();
   const [isLoading, setIsLoading] = useState(false);
+  const { user } = useAuth();
+  const { toast } = useToast();
 
-  // This function would initiate the server-side OAuth flow.
   const handleConnect = async () => {
+    if (!user) {
+        toast({ title: "Authentication Error", description: "You must be logged in to connect your Amazon account.", variant: "destructive"});
+        return;
+    }
     setIsLoading(true);
-    // In a real application, you would redirect the user to a server-side route (Next.js API route)
-    // that constructs the Amazon OAuth URL and redirects the user to it.
-    // For example: router.push('/api/auth/amazon/connect');
     
-    // Simulating API call
-    setTimeout(() => {
-        // This is a placeholder. You would handle success/error based on the callback from Amazon.
-        // setStatus('connected');
+    const result = await generateAmazonAuthUrl(user.uid);
+
+    if (result.error) {
+        toast({ title: "Error", description: result.error, variant: "destructive"});
         setIsLoading(false);
-    }, 2000);
+    } else if (result.url) {
+        // Redirect the user to Amazon's authorization page
+        window.location.href = result.url;
+    }
   };
   
     const handleDisconnect = async () => {
@@ -69,17 +77,17 @@ export function AmazonConnection() {
                 <AlertDescription>Your Amazon account is not connected. Connect it now to unlock the full potential of KeettIA.</AlertDescription>
             </Alert>
             <div className="flex justify-start">
-                 <Button onClick={handleConnect} disabled={true} size='lg' className="bg-[#FF9900] text-white hover:bg-[#FF9900]/90">
+                 <Button onClick={handleConnect} disabled={isLoading} size='lg' className="bg-[#FF9900] text-white hover:bg-[#FF9900]/90">
                     {isLoading ? (
                         <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                     ) : (
                         <ExternalLink className="mr-2 h-5 w-5" />
                     )}
-                    Connect Amazon Account (Coming Soon)
+                    Connect Amazon Account
                 </Button>
             </div>
             <p className="text-sm text-muted-foreground">
-                The full OAuth connection flow is under development. This button is currently a placeholder.
+                You will be redirected to Amazon to grant permission. Your credentials are never shared with KeettIA.
             </p>
           </>
         )}

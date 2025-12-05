@@ -6,6 +6,7 @@ import { db } from '@/lib/firebase-admin';
 import { revalidatePath } from 'next/cache';
 import type { FbiaWorkflow, Niche, ComplianceAudit } from '@/lib/types';
 import { FieldValue } from 'firebase-admin/firestore';
+import { randomBytes } from 'crypto';
 
 const getWorkflowDoc = (userId: string, workflowId: string) => {
   return db.collection('users').doc(userId).collection('fba_investments').doc(workflowId);
@@ -175,5 +176,50 @@ export async function deleteWorkflow(
   } catch (error) {
     console.error('Error deleting workflow:', error);
     return { error: 'Failed to delete workflow.' };
+  }
+}
+
+export async function generateAmazonAuthUrl(
+  userId: string
+): Promise<{ url: string } | { error: string }> {
+  if (!userId) {
+    return { error: 'User not authenticated.' };
+  }
+
+  const { AMAZON_APP_ID, AMAZON_REDIRECT_URI } = process.env;
+
+  if (!AMAZON_APP_ID || !AMAZON_REDIRECT_URI) {
+    console.error('Amazon application environment variables are not set.');
+    return { error: 'The Amazon integration is not configured correctly on the server. Please contact support.' };
+  }
+
+  // Generate a secure, random state value to prevent CSRF attacks
+  const state = randomBytes(16).toString('hex');
+
+  try {
+    // Store the state in Firestore to verify it on the callback
+    const stateRef = db.collection('users').doc(userId).collection('amazonAuth').doc(state);
+    await stateRef.set({
+      userId: userId,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+
+    const params = new URLSearchParams({
+      application_id: AMAZON_APP_ID,
+      state: state,
+      redirect_uri: AMAZON_REDIRECT_URI,
+      // 'sellingpartnerapi::migration' is a common scope for apps that need to migrate from MWS
+      // 'sellingpartnerapi::notifications' allows access to notifications API
+      scope: 'sellingpartnerapi::migration sellingpartnerapi::notifications',
+      version: 'beta', // Use 'beta' for the standard authorization flow
+    });
+
+    const authorizationUrl = `https://sellercentral.amazon.com/apps/authorize/consent?${params.toString()}`;
+
+    return { url: authorizationUrl };
+
+  } catch (error: any) {
+    console.error('Error generating Amazon Auth URL:', error);
+    return { error: 'Could not initiate connection with Amazon.' };
   }
 }

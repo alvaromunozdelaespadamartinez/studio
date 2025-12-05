@@ -40,3 +40,9 @@ export interface FbiaWorkflow {
   errorMessage?: string;
   tags?: string[];
 }
+
+export interface AmazonAuthState {
+  id?: string; // state value
+  userId: string;
+  createdAt: Timestamp;
+}
