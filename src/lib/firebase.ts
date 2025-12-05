@@ -4,10 +4,11 @@ import { getFirestore } from 'firebase/firestore';
 
 // =================================================================================
 // PASTE YOUR FIREBASE CONFIGURATION OBJECT HERE
-// 1. Go to your Firebase project settings (gear icon in the console).
+//
+// 1. Go to your Firebase project settings (click the gear icon ⚙️ in the console).
 // 2. In the "Your apps" card, select your web app.
-// 3. Click on "SDK setup and configuration".
-// 4. Copy the entire 'firebaseConfig' object and paste it below, replacing the placeholder.
+// 3. Under "SDK setup and configuration", find the 'firebaseConfig' object.
+// 4. Copy the entire object and paste it below, completely replacing the placeholder.
 // =================================================================================
 const firebaseConfig = {
   apiKey: "PASTE_YOUR_API_KEY_HERE",
@@ -20,6 +21,7 @@ const firebaseConfig = {
 
 // --- DO NOT EDIT BELOW THIS LINE ---
 
+// Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
 const auth = getAuth(app);
