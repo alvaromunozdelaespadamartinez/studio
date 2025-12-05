@@ -3,6 +3,7 @@ import { UserNav } from '@/components/layout/user-nav';
 import { BrainCircuit } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
+import { ThemeToggle } from './theme-toggle';
 
 export function Header() {
   return (
@@ -25,6 +26,7 @@ export function Header() {
           </nav>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
+          <ThemeToggle />
           <UserNav />
         </div>
       </div>
