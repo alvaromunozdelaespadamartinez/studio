@@ -9,6 +9,7 @@ import { NewWorkflowDialog } from './new-workflow-dialog';
 import { Skeleton } from '../ui/skeleton';
 import { FileQuestion } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { DashboardCharts } from './dashboard-charts';
 
 interface DashboardProps {
   user: User;
@@ -63,15 +64,18 @@ export function Dashboard({ user }: DashboardProps) {
     }
 
     return (
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {workflows.map((workflow) => (
-          <WorkflowCard
-            key={workflow.id}
-            workflow={workflow}
-            onSelect={() => setSelectedWorkflowId(workflow.id)}
-          />
-        ))}
-      </div>
+      <>
+        <DashboardCharts workflows={workflows} />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {workflows.map((workflow) => (
+            <WorkflowCard
+              key={workflow.id}
+              workflow={workflow}
+              onSelect={() => setSelectedWorkflowId(workflow.id)}
+            />
+          ))}
+        </div>
+      </>
     );
   };
 
