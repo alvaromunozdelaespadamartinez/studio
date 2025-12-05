@@ -1,0 +1,11 @@
+{
+    "header": {
+        "dashboard": "Tablero",
+        "community": "Comunidad",
+        "settings": "Ajustes"
+    },
+    "settings": {
+        "title": "Ajustes",
+        "description": "Administra la configuración de tu cuenta e integración."
+    }
+}

@@ -1,11 +1,16 @@
 
+'use client';
+
 import { UserNav } from '@/components/layout/user-nav';
 import { BrainCircuit } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import { ThemeToggle } from './theme-toggle';
+import { useLanguage } from '@/hooks/use-language';
 
 export function Header() {
+  const { t } = useLanguage();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 max-w-7xl items-center">
@@ -21,19 +26,19 @@ export function Header() {
               href="/dashboard"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
-              Dashboard
+              {t('header.dashboard')}
             </Link>
              <Link
               href="/community"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
-              Community
+              {t('header.community')}
             </Link>
              <Link
               href="/dashboard/settings"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
-              Settings
+              {t('header.settings')}
             </Link>
           </nav>
         </div>

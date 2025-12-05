@@ -1,0 +1,11 @@
+{
+    "header": {
+        "dashboard": "Dashboard",
+        "community": "Community",
+        "settings": "Settings"
+    },
+    "settings": {
+        "title": "Settings",
+        "description": "Manage your account and integration settings."
+    }
+}
