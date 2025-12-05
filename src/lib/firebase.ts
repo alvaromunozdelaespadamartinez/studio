@@ -22,12 +22,12 @@ import { getFirestore } from 'firebase/firestore';
 // 5. Copy the entire object and paste it below, completely replacing this one.
 // =================================================================================
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY_HERE",
-  authDomain: "PASTE_YOUR_AUTH_DOMAIN_HERE",
-  projectId: "PASTE_YOUR_PROJECT_ID_HERE",
-  storageBucket: "PASTE_YOUR_STORAGE_BUCKET_HERE",
-  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID_HERE",
-  appId: "PASTE_YOUR_APP_ID_HERE",
+  apiKey: "AIzaSyA8Hs0aKxS9IM2Z9aB-2GMIxGGAGHu4wGA",
+  authDomain: "keettia-dev-jefr.firebaseapp.com",
+  projectId: "keettia-dev-jefr",
+  storageBucket: "keettia-dev-jefr.appspot.com",
+  messagingSenderId: "594959146564",
+  appId: "1:594959146564:web:e4c27514a601509a2b5358"
 };
 
 // --- DO NOT EDIT BELOW THIS LINE ---
