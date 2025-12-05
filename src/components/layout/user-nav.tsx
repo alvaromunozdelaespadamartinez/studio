@@ -13,19 +13,36 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/hooks/use-auth';
 import { auth } from '@/lib/firebase';
-import { User as UserIcon } from 'lucide-react';
+import { LogIn, User as UserIcon } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export function UserNav() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+  const pathname = usePathname();
+
+  if (loading) {
+    return null;
+  }
   
-  if (!user) return null;
+  if (!user) {
+    if (pathname === '/login') return null;
+    return (
+       <Button asChild variant="outline">
+          <Link href="/login">
+            <LogIn className="mr-2 h-4 w-4" />
+            Login
+          </Link>
+      </Button>
+    )
+  }
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="/avatars/01.png" alt="@shadcn" />
+            <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? 'User'} />
             <AvatarFallback>
               <UserIcon />
             </AvatarFallback>
@@ -36,10 +53,10 @@ export function UserNav() {
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-medium leading-none">
-              {user.isAnonymous ? 'Guest User' : user.displayName || 'User'}
+              {user.displayName || 'User'}
             </p>
             <p className="text-xs leading-none text-muted-foreground">
-              {user.isAnonymous ? `ID: ${user.uid.slice(0, 8)}...` : user.email}
+              {user.email}
             </p>
           </div>
         </DropdownMenuLabel>

@@ -9,6 +9,7 @@ export type User = {
   email: string | null;
   displayName: string | null;
   isAnonymous: boolean;
+  photoURL?: string | null;
 };
 
 export type Niche = SuggestViableProductNichesOutput['niches'][0];
