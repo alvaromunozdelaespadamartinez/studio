@@ -2,16 +2,20 @@ import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
-// TODO: Replace with your actual Firebase project configuration.
-// You can find this in your Firebase project settings:
-// Project Settings (gear icon) > Your apps > Web app > SDK setup and configuration
+// =================================================================================
+// TODO: PASTE YOUR FIREBASE CONFIGURATION HERE
+// 1. Go to your Firebase project settings (gear icon).
+// 2. In the "Your apps" card, select this web app.
+// 3. Click on "SDK setup and configuration".
+// 4. Copy the entire 'firebaseConfig' object and paste it below, replacing the placeholder.
+// =================================================================================
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "PASTE_YOUR_API_KEY_HERE",
+  authDomain: "PASTE_YOUR_AUTH_DOMAIN_HERE",
+  projectId: "PASTE_YOUR_PROJECT_ID_HERE",
+  storageBucket: "PASTE_YOUR_STORAGE_BUCKET_HERE",
+  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID_HERE",
+  appId: "PASTE_YOUR_APP_ID_HERE",
 };
 
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
