@@ -25,6 +25,9 @@ export default function DashboardPage() {
       </div>
     );
   }
+  
+  if (!user) return null;
+
 
   return (
     <div className="container mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
