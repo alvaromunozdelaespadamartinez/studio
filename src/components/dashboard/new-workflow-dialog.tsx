@@ -30,8 +30,8 @@ export function NewWorkflowDialog({ userId }: NewWorkflowDialogProps) {
   const handleCreate = async () => {
     if (!projectName.trim()) {
       toast({
-        title: 'Error',
-        description: 'Please enter a project name.',
+        title: 'Project Name Required',
+        description: 'Please enter a name for your new project.',
         variant: 'destructive',
       });
       return;
@@ -43,14 +43,14 @@ export function NewWorkflowDialog({ userId }: NewWorkflowDialogProps) {
 
     if (result?.error) {
       toast({
-        title: 'Error',
+        title: 'Error Creating Project',
         description: result.error,
         variant: 'destructive',
       });
     } else {
       toast({
-        title: 'Success!',
-        description: `Project "${projectName}" created. The AI is now analyzing niches.`,
+        title: 'Project Created!',
+        description: `"${projectName}" is ready. The AI is now analyzing niches.`,
       });
       setProjectName('');
       setOpen(false);
@@ -60,22 +60,22 @@ export function NewWorkflowDialog({ userId }: NewWorkflowDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
+        <Button size="lg" className='bg-accent hover:bg-accent/90'>
+          <PlusCircle className="mr-2 h-5 w-5" />
           New Workflow
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle className='font-headline'>Start New FBIA Workflow</DialogTitle>
+          <DialogTitle className='font-headline text-2xl'>Start New FBIA Workflow</DialogTitle>
           <DialogDescription>
-            Give your new project a name. The AI will start identifying product niches for you.
+            Give your new project a name to begin. The AI will immediately start identifying potential product niches.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="project-name" className="text-right">
-              Project Name
+              Name
             </Label>
             <Input
               id="project-name"
@@ -83,6 +83,7 @@ export function NewWorkflowDialog({ userId }: NewWorkflowDialogProps) {
               onChange={(e) => setProjectName(e.target.value)}
               className="col-span-3"
               placeholder="e.g., Eco-Friendly Home Goods"
+              onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
             />
           </div>
         </div>
@@ -90,7 +91,7 @@ export function NewWorkflowDialog({ userId }: NewWorkflowDialogProps) {
           <Button variant="outline" onClick={() => setOpen(false)} disabled={isCreating}>
             Cancel
           </Button>
-          <Button onClick={handleCreate} disabled={isCreating}>
+          <Button onClick={handleCreate} disabled={isCreating || !projectName.trim()} className='bg-accent hover:bg-accent/90'>
             {isCreating ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

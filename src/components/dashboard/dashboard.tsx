@@ -27,9 +27,9 @@ export function Dashboard({ user }: DashboardProps) {
   const renderContent = () => {
     if (loading) {
       return (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[...Array(3)].map((_, i) => (
-            <Skeleton key={i} className="h-48 rounded-lg" />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {[...Array(4)].map((_, i) => (
+            <Skeleton key={i} className="h-56 rounded-xl" />
           ))}
         </div>
       );
@@ -37,11 +37,11 @@ export function Dashboard({ user }: DashboardProps) {
 
     if (error) {
         return (
-            <Alert variant="destructive">
+            <Alert variant="destructive" className="bg-destructive/10">
                 <FileQuestion className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
+                <AlertTitle>Error Loading Projects</AlertTitle>
                 <AlertDescription>
-                    Failed to load your projects. Please try again later.
+                    We couldn't load your projects at this time. Please refresh the page or try again later.
                 </AlertDescription>
             </Alert>
         );
@@ -49,16 +49,21 @@ export function Dashboard({ user }: DashboardProps) {
 
     if (workflows.length === 0) {
       return (
-        <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-card/50 py-20 text-center">
-            <FileQuestion className="mx-auto h-12 w-12 text-muted-foreground" />
-            <h3 className="mt-4 text-lg font-semibold font-headline">No Projects Yet</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Get started by creating a new FBIA workflow.</p>
+        <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-muted-foreground/20 bg-card/30 py-20 text-center">
+            <div className='p-4 bg-primary/10 rounded-full mb-4'>
+                <FileQuestion className="mx-auto h-10 w-10 text-primary" />
+            </div>
+            <h3 className="mt-4 text-2xl font-bold font-headline text-foreground">No Projects Yet</h3>
+            <p className="mt-2 text-base text-muted-foreground">Get started by creating a new FBIA workflow.</p>
+             <div className="mt-6">
+                <NewWorkflowDialog userId={user.uid} />
+            </div>
         </div>
       );
     }
 
     return (
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {workflows.map((workflow) => (
           <WorkflowCard
             key={workflow.id}
@@ -74,10 +79,10 @@ export function Dashboard({ user }: DashboardProps) {
     <div className="space-y-8">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight font-headline">My FBIA Workflows</h1>
-          <p className="text-muted-foreground">Manage and track your Amazon FBA product launch projects.</p>
+          <h1 className="text-4xl font-bold tracking-tight font-headline text-foreground">My FBIA Workflows</h1>
+          <p className="mt-1 text-lg text-muted-foreground">Manage and track your Amazon FBA product launch projects.</p>
         </div>
-        <NewWorkflowDialog userId={user.uid} />
+        {workflows.length > 0 && <NewWorkflowDialog userId={user.uid} />}
       </div>
       {renderContent()}
     </div>
