@@ -39,7 +39,6 @@ export function WorkflowView({ workflow, onBack }: WorkflowViewProps) {
                     <Construction className="h-8 w-8 text-accent" />
                 </div>
               <CardTitle className="flex items-center justify-center gap-2 font-headline text-2xl">
-                {stageDetails.icon}
                 {stageDetails.name} - Under Construction
               </CardTitle>
               <CardDescription className="text-base">
@@ -61,7 +60,9 @@ export function WorkflowView({ workflow, onBack }: WorkflowViewProps) {
   return (
     <div className="animate-fade-in space-y-8">
       <WorkflowHeader workflow={workflow} onBack={onBack} />
-      <WorkflowStepper currentStage={workflow.stage} />
+      <div className="rounded-xl border bg-card text-card-foreground shadow-sm p-6">
+        <WorkflowStepper currentStage={workflow.stage} />
+      </div>
       <Separator />
       {renderStageContent()}
     </div>
