@@ -5,21 +5,21 @@ import { getFirestore } from 'firebase/firestore';
 // =================================================================================
 // CRITICAL: PASTE YOUR FIREBASE CONFIGURATION OBJECT HERE
 // =================================================================================
-// You are seeing an 'auth/api-key-not-valid' error because the configuration
-// below is incorrect. Please follow these steps to fix it:
+// The error 'auth/api-key-not-valid' is happening because the project is not
+// configured correctly. Please follow these steps:
 //
-// 1. Go to your Firebase project settings:
+// 1. Link a Firebase project to this workspace if you haven't already.
+//
+// 2. Go to your Firebase project settings:
 //    - Open the Firebase Console: https://console.firebase.google.com/
-//    - Select your project.
+//    - Select your linked project.
 //    - Click the gear icon ⚙️ in the top-left and select "Project settings".
 //
-// 2. In the "Your apps" card, select your web app.
+// 3. In the "Your apps" card, select your web app.
 //
-// 3. Under "SDK setup and configuration", find the 'firebaseConfig' object.
+// 4. Under "SDK setup and configuration", find the 'firebaseConfig' object.
 //
-// 4. Copy the entire object (from `{` to `}`).
-//
-// 5. Paste it below, completely replacing the placeholder `firebaseConfig` object.
+// 5. Copy the entire object and paste it below, completely replacing this one.
 // =================================================================================
 const firebaseConfig = {
   apiKey: "PASTE_YOUR_API_KEY_HERE",
