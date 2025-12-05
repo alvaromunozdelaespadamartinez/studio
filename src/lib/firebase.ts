@@ -1,9 +1,11 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+// src/lib/firebase.ts
 
-// Your web app's Firebase configuration
-// Using environment variables for security and flexibility
+import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
+import { getAuth, Auth } from 'firebase/auth';
+import { getFirestore, Firestore } from 'firebase/firestore';
+
+// 1. Definición de la Configuración de Firebase
+// Usamos process.env con el prefijo NEXT_PUBLIC_ para cargar las variables del .env.local
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -13,11 +15,23 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase App (Singleton Pattern)
-// This prevents re-initialization on hot-reloads or multiple imports
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+let app: FirebaseApp;
+let auth: Auth;
+let db: Firestore;
 
-const auth = getAuth(app);
-const db = getFirestore(app);
+// 2. Patrón Singleton: Prevenir la inicialización duplicada (soluciona muchos errores de login)
+if (!getApps().length) {
+  // Si no hay aplicaciones inicializadas, inicializa la nuestra
+  app = initializeApp(firebaseConfig);
+} else {
+  // Si ya existe, obtiene la instancia existente
+  app = getApp();
+}
 
+// 3. Inicialización de Servicios
+// Obtiene las instancias de Auth y Firestore para que puedan ser exportadas y usadas
+auth = getAuth(app);
+db = getFirestore(app);
+
+// Exporta los servicios para usarlos en el resto de la aplicación (e.g., en los componentes de login)
 export { app, auth, db };
