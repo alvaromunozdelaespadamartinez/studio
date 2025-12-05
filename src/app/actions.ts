@@ -13,7 +13,8 @@ const getWorkflowDoc = (userId: string, workflowId: string) => {
 
 export async function createAndRunNicheAnalysis(
   userId: string,
-  projectName: string
+  projectName: string,
+  tags: string[]
 ): Promise<{ id: string } | { error: string }> {
   if (!userId) {
     return { error: 'User not authenticated' };
@@ -31,6 +32,7 @@ export async function createAndRunNicheAnalysis(
       status: 'running',
       createdAt: FieldValue.serverTimestamp() as any,
       updatedAt: FieldValue.serverTimestamp() as any,
+      tags: tags,
     };
     await newWorkflowRef.set(initialWorkflow);
 
@@ -45,6 +47,7 @@ export async function createAndRunNicheAnalysis(
         await newWorkflowRef.update({
           nicheAnalysis,
           status: 'completed',
+          stage: 'NICHE_IDENTIFICATION', // Explicitly stay on this stage
           updatedAt: FieldValue.serverTimestamp(),
         });
       } catch (e) {

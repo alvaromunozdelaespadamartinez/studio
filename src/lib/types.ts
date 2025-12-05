@@ -1,3 +1,5 @@
+'use server';
+
 import type { SuggestViableProductNichesOutput } from '@/ai/flows/suggest-viable-product-niches';
 import type { PerformRegulatoryComplianceAuditOutput } from '@/ai/flows/perform-regulatory-compliance-audit';
 import type { Timestamp } from 'firebase/firestore';
@@ -21,7 +23,7 @@ export type WorkflowStage =
   | 'LAUNCH_PLAN'
   | 'COMPLETED';
 
-export type WorkflowStatus = 'idle' | 'running' | 'completed' | 'error';
+export type WorkflowStatus = 'idle' | 'running' | 'completed' | 'error' | 'draft';
 
 export interface FbiaWorkflow {
   id: string;
@@ -35,4 +37,5 @@ export interface FbiaWorkflow {
   selectedNiche?: Niche;
   complianceAudit?: ComplianceAudit;
   errorMessage?: string;
+  tags?: string[];
 }

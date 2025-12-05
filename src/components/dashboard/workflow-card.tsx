@@ -11,7 +11,7 @@ import {
 import { Button } from '@/components/ui/button';
 import type { FbiaWorkflow, WorkflowStage } from '@/lib/types';
 import { Badge } from '../ui/badge';
-import { Lightbulb, ClipboardCheck, Package, DollarSign, Rocket, CheckCircle2, AlertTriangle, Loader2, Workflow, Trash2 } from 'lucide-react';
+import { Lightbulb, ClipboardCheck, Package, DollarSign, Rocket, CheckCircle2, AlertTriangle, Loader2, Workflow, Trash2, Pencil, Tag } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { deleteWorkflow } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
@@ -59,7 +59,6 @@ export function WorkflowCard({ workflow, onSelect }: WorkflowCardProps) {
   const handleDelete = async () => {
     setIsDeleting(true);
     const result = await deleteWorkflow(workflow.userId, workflow.id);
-    // No need to set isDeleting to false, component will unmount
     if (result?.error) {
       toast({
         title: 'Error',
@@ -81,6 +80,9 @@ export function WorkflowCard({ workflow, onSelect }: WorkflowCardProps) {
     }
     if (workflow.status === 'error') {
       return <Badge variant="destructive"><AlertTriangle className="mr-1 h-3 w-3" /> Error</Badge>;
+    }
+    if (workflow.status === 'draft') {
+        return <Badge variant="outline" className="border-dashed"><Pencil className="mr-1 h-3 w-3" /> Draft</Badge>;
     }
     if (workflow.stage === 'COMPLETED') {
       return <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300"><CheckCircle2 className="mr-1 h-3 w-3"/>Completed</Badge>;
@@ -105,11 +107,19 @@ export function WorkflowCard({ workflow, onSelect }: WorkflowCardProps) {
         </div>
         <CardTitle className="font-headline text-xl leading-tight pt-2">{workflow.projectName}</CardTitle>
       </CardHeader>
-      <CardContent className="flex-grow pt-0">
+      <CardContent className="flex-grow pt-0 space-y-3">
          <div className="flex items-center justify-between text-sm text-muted-foreground">
             <span>Stage: {stageNames[workflow.stage] ?? 'Unknown'}</span>
              <span>{workflow.createdAt ? formatDistanceToNow(workflow.createdAt.toDate(), { addSuffix: true }) : 'Just now'}</span>
         </div>
+        {workflow.tags && workflow.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 items-center">
+                <Tag className="h-4 w-4 text-muted-foreground" />
+                {workflow.tags.map(tag => (
+                    <Badge key={tag} variant="secondary">{tag}</Badge>
+                ))}
+            </div>
+        )}
       </CardContent>
       <CardFooter className="flex justify-between bg-secondary/30 p-3 rounded-b-xl">
         <AlertDialog onOpenChange={(open) => open && event?.stopPropagation()}>
