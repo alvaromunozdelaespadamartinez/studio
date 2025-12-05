@@ -18,6 +18,7 @@ export const AuthContext = createContext<AuthContextType>({
 });
 
 const protectedRoutes = ['/dashboard'];
+const publicRoutes = ['/', '/login'];
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -32,6 +33,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           uid: firebaseUser.uid,
           email: firebaseUser.email,
           displayName: firebaseUser.displayName,
+          photoURL: firebaseUser.photoURL,
           isAnonymous: firebaseUser.isAnonymous,
         };
         setUser(mappedUser);
@@ -45,7 +47,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!loading && !user && protectedRoutes.includes(pathname)) {
+    if (loading) return;
+
+    const pathIsProtected = protectedRoutes.includes(pathname);
+
+    if (!user && pathIsProtected) {
       router.push('/login');
     }
   }, [user, loading, pathname, router]);
