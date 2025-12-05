@@ -63,9 +63,9 @@ export default function LoginPage() {
       toast({ title: 'Success!', description: "You're now logged in." });
       router.push('/dashboard');
     } catch (e: any) {
-      const errorMessage = e.message.includes('auth/invalid-credential') 
+      const errorMessage = e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found'
         ? "Invalid email or password."
-        : e.message.includes('auth/email-already-in-use')
+        : e.code === 'auth/email-already-in-use'
         ? "This email is already registered."
         : "An error occurred. Please try again.";
       setError(errorMessage);
