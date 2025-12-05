@@ -3,13 +3,16 @@
 
 import { suggestViableProductNiches } from '@/ai/flows/suggest-viable-product-niches';
 import { performRegulatoryComplianceAudit } from '@/ai/flows/perform-regulatory-compliance-audit';
-import { db } from '@/lib/firebase-admin';
+import { adminDb as db } from '@/lib/firebase-admin';
 import { revalidatePath } from 'next/cache';
 import type { FbiaWorkflow, Niche, ComplianceAudit } from '@/lib/types';
 import { FieldValue } from 'firebase-admin/firestore';
 import { randomBytes } from 'crypto';
 
 const getWorkflowDoc = (userId: string, workflowId: string) => {
+  if (!db) {
+    throw new Error('Firebase Admin SDK not initialized.');
+  }
   return db.collection('users').doc(userId).collection('fba_investments').doc(workflowId);
 }
 
@@ -23,6 +26,10 @@ export async function createAndRunNicheAnalysis(
   }
   if (!projectName.trim()) {
     return { error: 'Project name is required' };
+  }
+  if (!db) {
+    console.error('Firebase Admin SDK not initialized. Cannot create workflow.');
+    return { error: 'Failed to connect to the database. Please check server configuration.' };
   }
 
   let newWorkflowRef;
@@ -191,6 +198,10 @@ export async function generateAmazonAuthUrl(
 ): Promise<{ url: string } | { error: string }> {
   if (!userId) {
     return { error: 'User not authenticated.' };
+  }
+  if (!db) {
+    console.error('Firebase Admin SDK not initialized. Cannot generate Amazon Auth URL.');
+    return { error: 'Failed to connect to the database. Please check server configuration.' };
   }
 
   const { AMAZON_APP_ID, AMAZON_REDIRECT_URI } = process.env;
