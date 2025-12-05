@@ -1,3 +1,4 @@
+
 'use server';
 
 import type { SuggestViableProductNichesOutput } from '@/ai/flows/suggest-viable-product-niches';
@@ -45,4 +46,32 @@ export interface AmazonAuthState {
   id?: string; // state value
   userId: string;
   createdAt: Timestamp;
+}
+
+// Schemas for the Community Platform
+export interface NicheGroup {
+    id: string;
+    groupName: string;
+    creatorId: string; // userId of the creator
+    memberCount: number;
+    topicDescription: string;
+    createdAt: Timestamp;
+}
+
+export interface CommunityPost {
+    id: string;
+    userId: string; // userId of the author
+    nicheTag?: string; // Corresponds to a NicheGroup or a general tag
+    content: string;
+    timestamp: Timestamp;
+    likeCount: number;
+    commentCount: number;
+}
+
+export interface PostComment {
+    id: string;
+    postId: string; // ID of the parent CommunityPost
+    userId: string; // userId of the author
+    content: string;
+    timestamp: Timestamp;
 }

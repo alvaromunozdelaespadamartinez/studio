@@ -1,3 +1,4 @@
+
 'use server';
 
 import { suggestViableProductNiches } from '@/ai/flows/suggest-viable-product-niches';
@@ -72,11 +73,13 @@ export async function createAndRunNicheAnalysis(
     } finally {
       revalidatePath('/');
       revalidatePath(`/dashboard`); // Also revalidate the dashboard page
+      revalidatePath('/community');
     }
   })();
   
   revalidatePath('/');
   revalidatePath(`/dashboard`);
+  revalidatePath('/community');
   return { id: workflowId };
 }
 
@@ -100,6 +103,7 @@ export async function selectNiche(
     });
     revalidatePath('/');
      revalidatePath(`/dashboard`);
+     revalidatePath('/community');
   } catch (error) {
     console.error('Error selecting niche:', error);
     return { error: 'Failed to select niche.' };
@@ -130,6 +134,7 @@ export async function runComplianceAudit(
     });
     revalidatePath('/');
     revalidatePath(`/dashboard`);
+    revalidatePath('/community');
     
     // Run AI in the background
      (async () => {
@@ -152,6 +157,7 @@ export async function runComplianceAudit(
       } finally {
         revalidatePath('/');
         revalidatePath(`/dashboard`);
+        revalidatePath('/community');
       }
     })();
 
@@ -173,6 +179,7 @@ export async function deleteWorkflow(
     await workflowDoc.delete();
     revalidatePath('/');
     revalidatePath(`/dashboard`);
+    revalidatePath('/community');
   } catch (error) {
     console.error('Error deleting workflow:', error);
     return { error: 'Failed to delete workflow.' };
@@ -222,4 +229,46 @@ export async function generateAmazonAuthUrl(
     console.error('Error generating Amazon Auth URL:', error);
     return { error: 'Could not initiate connection with Amazon.' };
   }
+}
+
+
+/**
+ * Placeholder for a secure, callable server action to get advice from the AI Advisor.
+ * @param userId The authenticated user's ID.
+ * @param queryText The question for the AI advisor.
+ * @returns A promise that resolves with the AI's response.
+ */
+export async function callAIAdvisor(
+    userId: string,
+    queryText: string
+): Promise<{ reply?: string; error?: string }> {
+    if (!userId) {
+        return { error: 'User not authenticated.' };
+    }
+
+    if (!queryText.trim()) {
+        return { error: 'Query cannot be empty.' };
+    }
+
+    console.log(`User ${userId} is asking the AI Advisor: "${queryText}"`);
+
+    // In a real implementation, this would:
+    // 1. Fetch relevant user data (e.g., past workflows, performance metrics) to provide context.
+    // 2. Call a specialized Genkit flow designed for FBA advising.
+    // 3. The flow would use the context and the query to generate a personalized response.
+    // 4. Optionally, log the interaction for auditing and improvement.
+
+    // For now, we'll return a simulated response.
+    try {
+        // Simulate an async operation
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        const simulatedReply = `Based on your query about "${queryText}", I recommend focusing on improving your product listing's SEO with relevant keywords. We can analyze your current listing if you'd like.`;
+
+        return { reply: simulatedReply };
+
+    } catch (error: any) {
+        console.error("Error calling AI Advisor:", error);
+        return { error: "Sorry, I was unable to process your request at this time." };
+    }
 }

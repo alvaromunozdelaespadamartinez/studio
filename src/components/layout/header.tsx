@@ -24,6 +24,12 @@ export function Header() {
               Dashboard
             </Link>
              <Link
+              href="/community"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              Community
+            </Link>
+             <Link
               href="/dashboard/settings"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
