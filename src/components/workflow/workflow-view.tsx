@@ -4,8 +4,8 @@ import type { FbiaWorkflow } from '@/lib/types';
 import { WorkflowHeader } from './workflow-header';
 import { NicheSelectionStage } from './niche-selection-stage';
 import { ComplianceStage } from './compliance-stage';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
-import { Package, DollarSign, Rocket } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Package, DollarSign, Rocket, Construction } from 'lucide-react';
 
 interface WorkflowViewProps {
   workflow: FbiaWorkflow;
@@ -23,19 +23,30 @@ export function WorkflowView({ workflow, onBack }: WorkflowViewProps) {
       case 'FINANCIALS':
       case 'LAUNCH_PLAN':
       case 'COMPLETED':
+        const stageDetails = {
+            SOURCING_LOGISTICS: { icon: <Package />, name: 'Sourcing & Logistics' },
+            FINANCIALS: { icon: <DollarSign />, name: 'Financials' },
+            LAUNCH_PLAN: { icon: <Rocket />, name: 'Launch Plan' },
+            COMPLETED: { icon: <Rocket />, name: 'Launch Plan' },
+        }[workflow.stage];
+
         return (
-          <Card className="mt-6 animate-fade-in">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 font-headline">
-                {workflow.stage === 'SOURCING_LOGISTICS' && <Package />}
-                {workflow.stage === 'FINANCIALS' && <DollarSign />}
-                {(workflow.stage === 'LAUNCH_PLAN' || workflow.stage === 'COMPLETED') && <Rocket />}
-                Next Steps: {workflow.stage.replace(/_/g, ' ')}
+          <Card className="mt-6 animate-fade-in shadow-lg rounded-xl">
+            <CardHeader className="text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 mb-4">
+                    <Construction className="h-8 w-8 text-accent" />
+                </div>
+              <CardTitle className="flex items-center justify-center gap-2 font-headline text-2xl">
+                {stageDetails.icon}
+                {stageDetails.name} - Under Construction
               </CardTitle>
+              <CardDescription className="text-base">
+                This part of the workflow is currently in development.
+              </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="text-center">
               <p className="text-muted-foreground">
-                This part of the workflow is currently under development. Stay tuned for updates on Sourcing, Financials, and Launch Planning!
+                Stay tuned for updates on Sourcing, Financials, and Launch Planning! The next steps in your FBA journey are coming soon.
               </p>
             </CardContent>
           </Card>

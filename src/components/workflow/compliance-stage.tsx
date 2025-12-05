@@ -53,15 +53,15 @@ export function ComplianceStage({ workflow }: ComplianceStageProps) {
 
   if (workflow.status === 'running') {
     return (
-      <Card className="mt-6 text-center animate-pulse">
+      <Card className="mt-6 text-center animate-pulse shadow-lg rounded-xl">
         <CardHeader>
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-            <Loader2 className="h-6 w-6 animate-spin text-primary" />
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
           </div>
-          <CardTitle className="font-headline">AI is Performing Compliance Audit</CardTitle>
+          <CardTitle className="font-headline mt-4 text-2xl">AI is Performing Compliance Audit</CardTitle>
         </CardHeader>
-        <CardContent>
-          <p className="text-muted-foreground">
+        <CardContent className="pb-8">
+          <p className="text-lg text-muted-foreground">
             The AI is cross-referencing real-time regulatory databases for your product. This may take a moment.
           </p>
         </CardContent>
@@ -74,14 +74,14 @@ export function ComplianceStage({ workflow }: ComplianceStageProps) {
   }
 
   return (
-    <Card className="mt-6 animate-fade-in">
+    <Card className="mt-6 animate-fade-in shadow-lg rounded-xl">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 font-headline">
+        <CardTitle className="flex items-center gap-2 font-headline text-2xl">
           <ClipboardCheck />
           Compliance Analysis
         </CardTitle>
-        <CardDescription>
-          Provide product details to run a regulatory compliance audit.
+        <CardDescription className='text-base'>
+          Provide product details to run a regulatory compliance audit. The product name has been pre-filled from your niche selection.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -139,8 +139,8 @@ export function ComplianceStage({ workflow }: ComplianceStageProps) {
                 </FormItem>
               )}
             />
-            <div className="flex justify-end">
-              <Button type="submit" disabled={isRunning}>
+            <div className="flex justify-end pt-4">
+              <Button type="submit" disabled={isRunning} size='lg' className='bg-accent hover:bg-accent/90'>
                 {isRunning && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Run Audit
               </Button>

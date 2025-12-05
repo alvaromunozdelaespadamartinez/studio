@@ -60,7 +60,7 @@ export function NewWorkflowDialog({ userId }: NewWorkflowDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="lg" className='bg-accent hover:bg-accent/90'>
+        <Button size="lg" className='bg-accent hover:bg-accent/90 text-accent-foreground'>
           <PlusCircle className="mr-2 h-5 w-5" />
           New Workflow
         </Button>
@@ -91,7 +91,7 @@ export function NewWorkflowDialog({ userId }: NewWorkflowDialogProps) {
           <Button variant="outline" onClick={() => setOpen(false)} disabled={isCreating}>
             Cancel
           </Button>
-          <Button onClick={handleCreate} disabled={isCreating || !projectName.trim()} className='bg-accent hover:bg-accent/90'>
+          <Button onClick={handleCreate} disabled={isCreating || !projectName.trim()} className='bg-accent hover:bg-accent/90 text-accent-foreground'>
             {isCreating ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
