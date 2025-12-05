@@ -58,16 +58,19 @@ const nicheSuggestionPrompt = ai.definePrompt({
   output: {schema: SuggestViableProductNichesOutputSchema},
   prompt: `You are an expert in identifying profitable product niches for Amazon FBA sellers.
 
-Analyze the following market trends and propose three distinct, viable, low-risk niches for a new FBA seller.
+Analyze the following market trends using your search tool and propose three distinct, viable, low-risk niches for a new FBA seller.
 
-Format your response as a JSON object conforming to the following schema:
+Format your response as a JSON object conforming to the output schema.
 
-${JSON.stringify(SuggestViableProductNichesOutputSchema.shape, null, 2)}
-
-Market Trends: {{{marketTrends}}}
+Market Trends to analyze: {{{marketTrends}}}
 
 Ensure that the niches are distinct and offer a good balance of profitability and low risk for new sellers.
 `,
+  model: 'googleai/gemini-1.5-pro-latest',
+  tools: [ai.googleSearch],
+  config: {
+    responseMimeType: 'application/json',
+  },
 });
 
 // Define the Genkit flow

@@ -23,8 +23,9 @@ export async function createAndRunNicheAnalysis(
     return { error: 'Project name is required' };
   }
 
+  let newWorkflowRef;
   try {
-    const newWorkflowRef = db.collection('users').doc(userId).collection('fba_investments').doc();
+    newWorkflowRef = db.collection('users').doc(userId).collection('fba_investments').doc();
     const initialWorkflow: Partial<FbiaWorkflow> = {
       userId,
       projectName,
@@ -35,40 +36,49 @@ export async function createAndRunNicheAnalysis(
       tags: tags,
     };
     await newWorkflowRef.set(initialWorkflow);
-
-    const workflowId = newWorkflowRef.id;
-
-    // Run AI in the background, don't await it here to return quickly to the user
-    (async () => {
-      try {
-        const nicheAnalysis = await suggestViableProductNiches({
-          marketTrends: 'Current e-commerce market trends for Amazon FBA, focusing on low-competition, high-demand product categories.',
-        });
-        await newWorkflowRef.update({
-          nicheAnalysis,
-          status: 'completed',
-          stage: 'NICHE_IDENTIFICATION', // Explicitly stay on this stage
-          updatedAt: FieldValue.serverTimestamp(),
-        });
-      } catch (e) {
-        console.error('Error running niche analysis:', e);
-        await newWorkflowRef.update({
-          status: 'error',
-          errorMessage: 'Failed to generate niches. Please try again.',
-          updatedAt: FieldValue.serverTimestamp(),
-        });
-      } finally {
-        revalidatePath('/');
-      }
-    })();
-    
-    revalidatePath('/');
-    return { id: workflowId };
-  } catch (error) {
-    console.error('Error creating workflow:', error);
-    return { error: 'Failed to create workflow.' };
+  } catch (error: any) {
+    console.error('Error creating initial workflow document:', error);
+    return { error: 'Failed to create workflow project in database. ' + error.message };
   }
+
+  const workflowId = newWorkflowRef.id;
+
+  // Run AI in the background, don't await it here to return quickly to the user
+  (async () => {
+    try {
+      const nicheAnalysis = await suggestViableProductNiches({
+        marketTrends: 'Current e-commerce market trends for Amazon FBA, focusing on low-competition, high-demand product categories.',
+      });
+
+      if (!nicheAnalysis || !nicheAnalysis.niches || nicheAnalysis.niches.length === 0) {
+        throw new Error("AI failed to generate any niches.");
+      }
+
+      await newWorkflowRef.update({
+        nicheAnalysis,
+        status: 'completed',
+        stage: 'NICHE_IDENTIFICATION', // Explicitly stay on this stage
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+    } catch (e: any) {
+      console.error('Error running niche analysis:', e);
+      const errorMessage = e.message || 'An unknown error occurred during niche analysis.';
+      await newWorkflowRef.update({
+        status: 'error',
+        errorMessage: `AI analysis failed: ${errorMessage}`,
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+    } finally {
+      revalidatePath('/');
+      revalidatePath(`/dashboard`); // Also revalidate the dashboard page
+    }
+  })();
+  
+  revalidatePath('/');
+  revalidatePath(`/dashboard`);
+  return { id: workflowId };
 }
+
 
 export async function selectNiche(
   userId: string,
@@ -88,6 +98,7 @@ export async function selectNiche(
       updatedAt: FieldValue.serverTimestamp(),
     });
     revalidatePath('/');
+     revalidatePath(`/dashboard`);
   } catch (error) {
     console.error('Error selecting niche:', error);
     return { error: 'Failed to select niche.' };
@@ -110,14 +121,15 @@ export async function runComplianceAudit(
     return { error: 'User not authenticated' };
   }
 
+  const workflowDoc = getWorkflowDoc(userId, workflowId);
   try {
-    const workflowDoc = getWorkflowDoc(userId, workflowId);
     await workflowDoc.update({
       status: 'running',
       updatedAt: FieldValue.serverTimestamp(),
     });
     revalidatePath('/');
-
+    revalidatePath(`/dashboard`);
+    
     // Run AI in the background
      (async () => {
       try {
@@ -128,20 +140,22 @@ export async function runComplianceAudit(
           stage: 'SOURCING_LOGISTICS', // Move to next placeholder stage
           updatedAt: FieldValue.serverTimestamp(),
         });
-      } catch (e) {
+      } catch (e: any) {
         console.error('Error running compliance audit:', e);
+        const errorMessage = e.message || 'An unknown error occurred during the compliance audit.';
         await workflowDoc.update({
           status: 'error',
-          errorMessage: 'Failed to run compliance audit. Please try again.',
+          errorMessage: `Compliance audit failed: ${errorMessage}`,
           updatedAt: FieldValue.serverTimestamp(),
         });
       } finally {
         revalidatePath('/');
+        revalidatePath(`/dashboard`);
       }
     })();
 
   } catch (error) {
-    console.error('Error running compliance audit:', error);
+    console.error('Error starting compliance audit:', error);
     return { error: 'Failed to start compliance audit.' };
   }
 }
@@ -157,6 +171,7 @@ export async function deleteWorkflow(
     const workflowDoc = getWorkflowDoc(userId, workflowId);
     await workflowDoc.delete();
     revalidatePath('/');
+    revalidatePath(`/dashboard`);
   } catch (error) {
     console.error('Error deleting workflow:', error);
     return { error: 'Failed to delete workflow.' };

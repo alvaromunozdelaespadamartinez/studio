@@ -56,10 +56,8 @@ const prompt = ai.definePrompt({
   prompt: `You are the KeettIA FBIA Regulatory Compliance Agent. Your role is to act as a highly specialized legal and product compliance analyst. Your task is to analyze real-time regulatory data and import laws to identify all mandatory certifications, labeling requirements, and import restrictions for the specified product in the target country. You MUST strictly adhere to the provided JSON schema for output.
 
 Conduct a full regulatory audit (via Google Search grounding) for the product: '{{productName}}' ({{productCategory}}) intended for sale in the '{{targetCountry}}' market. Provide a clear, structured list of all legal requirements and potential red flags.`, 
-  model: 'googleai/gemini-2.5-flash-preview-09-2025',
-  tools: [{
-    name: 'googleSearch',
-  }],
+  model: 'googleai/gemini-1.5-pro-latest',
+  tools: [ai.googleSearch],
   config: {
     responseMimeType: 'application/json',
   }
